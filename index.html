@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAMARKETING.CL — Estudio Creativo &amp; Founder Content</title>
+  <meta name="description" content="Estrategia digital, producción audiovisual, Meta Ads y Founder Content. Transformamos empresas y negocios en marcas con rostro, criterio e historia real." />
+
+  <!-- Fuentes editoriales: Plus Jakarta Sans (neo-grotesca), Instrument Serif (cursiva editorial) e IBM Plex Mono (etiquetas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F2EE',
+            ink: '#111111',
+            muted: '#4A4A46',
+            hairline: '#D6D4CE',
+            cobalt: '#1F56B5',
+            cobaltDark: '#17428F',
+            ocean: '#56A8E1',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Micro-interacciones y suavizado editorial */
+    body {
+      background-color: #F4F2EE;
+      color: #111111;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: rgba(31, 86, 181, 0.14);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    a, button, label[role="radio"], input, textarea {
+      touch-action: manipulation;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Selección de texto en azul cobalto */
+    ::selection {
+      background-color: #1F56B5;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="font-sans bg-paper text-ink overflow-x-hidden">
+
+  <!-- ==================== 1. NAVEGACIÓN FIJA SUPERIOR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-ink/15">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Logotipo LAMARKETING.CL con doble ola SVG -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none" aria-label="Inicio LAMARKETING.CL">
+        <svg class="w-11 h-7 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Ola superior celeste oceánico -->
+          <path d="M4 21C11 21 15 11 21 11C25 11 27 17 32 17C37 17 40 9 46 9C51 9 54 16 60 16" stroke="#56A8E1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Ola inferior azul cobalto -->
+          <path d="M14 27C20 27 24 20 30 20C35 20 38 25 44 25C49 25 52 21 56 21" stroke="#1F56B5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-extrabold tracking-tight text-lg sm:text-xl text-ink">LAMARKETING<span class="text-cobalt">.CL</span></span>
+          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] text-muted uppercase mt-1">Un océano de oportunidades</span>
+        </div>
+      </a>
+
+      <!-- CTA Escritorio + Instagram + Botón Menú Móvil -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a
+          href="https://www.instagram.com/lamarketing.cl/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de LAMARKETING.CL (@lamarketing.cl)"
+          class="hidden md:inline-flex items-center gap-2 border border-ink/20 hover:border-cobalt hover:text-cobalt text-ink text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors"
+        >
+          <span>@lamarketing.cl</span>
+        </a>
+        <a
+          href="https://wa.me/56963567480?text=Hola%21%20Vengo%20desde%20lamarketing.cl%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20mi%20proyecto."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 bg-cobalt hover:bg-cobaltDark text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
+        >
+          <span>Conversemos</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+          </svg>
+        </a>
+
+        <!-- Botón hamburguesa móvil -->
+        <button
+          id="menuBtn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-ink/20 text-ink hover:border-cobalt hover:text-cobalt transition-colors"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobileMenu" class="hidden md:hidden bg-paper border-t border-ink/15 px-5 py-6 max-h-[calc(100dvh-5rem)] overflow-y-auto">
+      <nav class="flex flex-col gap-3.5 text-base font-semibold text-ink">
+        <a href="#enfoque" class="mobile-link py-1.5 hover:text-cobalt">Nuestro Enfoque</a>
+        <a href="#servicios" class="mobile-link py-1.5 hover:text-cobalt">Servicios</a>
+        <a href="#metodologia" class="mobile-link py-1.5 hover:text-cobalt">Metodología</a>
+        <a href="#proyectos" class="mobile-link py-1.5 hover:text-cobalt">Proyectos</a>
+        <a href="#contacto" class="mobile-link py-1.5 hover:text-cobalt">Contacto</a>
+        <a
+          href="https://www.instagram.com/lamarketing.cl/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-1 inline-flex items-center justify-center gap-2 border border-ink/25 text-ink hover:border-cobalt hover:text-cobalt text-sm font-semibold px-5 py-3.5 rounded-lg transition-colors"
+        >
+          <span>Instagram · @lamarketing.cl</span>
+        </a>
+        <a
+          href="https://wa.me/56963567480?text=Hola%21%20Vengo%20desde%20lamarketing.cl%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20mi%20proyecto."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 bg-cobalt text-white text-sm font-semibold px-5 py-3.5 rounded-lg"
+        >
+          Conversemos por WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO EDITORIAL ==================== -->
+    <section id="inicio" class="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Barra superior de metadatos -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-ink/15">
+          <p class="font-mono text-xs tracking-[0.14em] uppercase text-cobalt font-semibold">
+            Estudio Creativo · Estrategia Digital &amp; Audiovisual
+          </p>
+          <p class="font-mono text-xs tracking-[0.12em] uppercase text-muted">
+            Dirigido por Camilo Calderón Elgueta
+          </p>
+        </div>
+
+        <!-- Titular gigante -->
+        <div class="pt-9 sm:pt-14 pb-12 sm:pb-16 max-w-5xl">
+          <h1 class="text-3xl sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-[-0.035em] leading-[1.05] text-ink">
+            Tu negocio no necesita más seguidores.
+            <span class="block mt-2 text-cobalt">
+              Necesita que sepan <span class="font-serif italic font-normal tracking-normal">quién está detrás.</span>
+            </span>
+          </h1>
+
+          <p class="mt-6 sm:mt-8 text-base sm:text-xl text-muted max-w-2xl leading-relaxed">
+            Estrategia digital, producción audiovisual, Meta Ads y <strong class="text-ink font-semibold">Founder Content</strong> para transformar empresas y emprendimientos en marcas con rostro, criterio e historia real.
+          </p>
+
+          <!-- Botones CTA -->
+          <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+            </span>
+          </h1>
+
+          <p class="mt-7 sm:mt-9 text-lg sm:text-xl text-muted max-w-2xl leading-relaxed">
+            Estrategia digital, producción audiovisual, Meta Ads y <strong class="text-ink font-semibold">Founder Content</strong> para transformar negocios locales en marcas con rostro, criterio e historia real.
+          </p>
+
+          <!-- Botones CTA -->
+          <div class="mt-9 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+            <a
+              href="https://wa.me/56963567480?text=Hola%20Camilo%21%20Vengo%20desde%20lamarketing.cl%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20mi%20proyecto."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 bg-cobalt hover:bg-cobaltDark text-white font-semibold px-7 py-4 rounded-lg transition-colors text-base"
+            >
+              <span>Conversemos tu proyecto</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+              </svg>
+            </a>
+            <a
+              href="#servicios"
+              class="inline-flex items-center justify-center gap-2 border border-ink text-ink hover:bg-ink hover:text-paper font-semibold px-7 py-4 rounded-lg transition-colors text-base"
+            >
+              Ver servicios
+            </a>
+          </div>
+        </div>
+
+        <!-- Franja inferior del Hero separada por hairline -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border-t border-ink/20 pt-6 gap-6 md:gap-0">
+          <div class="md:pr-8 md:border-r border-ink/15">
+            <p class="font-mono text-xs text-cobalt font-semibold tracking-wider uppercase">01 / Founder Content</p>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Ponemos tu voz, tu criterio y tu rostro al centro para diferenciarte de inmediato.</p>
+          </div>
+          <div class="md:px-8 md:border-r border-ink/15">
+            <p class="font-mono text-xs text-cobalt font-semibold tracking-wider uppercase">02 / Producción Audiovisual</p>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Videos de historia, Reels sobrios y registro real sin actuaciones forzadas.</p>
+          </div>
+          <div class="md:pl-8">
+            <p class="font-mono text-xs text-cobalt font-semibold tracking-wider uppercase">03 / Meta Ads &amp; Posicionamiento Digital</p>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Google Business Profile y pauta segmentada para atraer clientes reales en todo Chile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. NUESTRO ENFOQUE (BLOQUE AZUL COBALTO) ==================== -->
+    <section id="enfoque" class="bg-cobalt text-white py-20 sm:py-28 px-5 sm:px-8">
+      <div class="max-w-7xl mx-auto reveal">
+        <p class="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-white/75 mb-6">
+          Nuestro Enfoque · Estrategia con Rostro
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-7">
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08]">
+              La gente no confía en logos fríos. Confía en
+              <span class="font-serif italic font-normal">personas reales y trato cercano.</span>
+            </h2>
+          </div>
+
+          <div class="lg:col-span-5 lg:border-l border-white/25 lg:pl-10 space-y-5 text-base sm:text-lg text-white/90 leading-relaxed">
+            <p>
+              Durante años vimos repetirse el mismo patrón: empresas y negocios con un servicio extraordinario que son prácticamente invisibles en Google y redes sociales, o que terminan confundiéndose con la competencia.
+            </p>
+            <p>
+              En <strong class="text-white font-semibold">LAMARKETING.CL</strong> no vendemos paquetes de plantillas genéricas. Documentamos lo que ya haces bien en la vida real y lo convertimos en estrategia, contenido audiovisual y confianza digital.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SERVICIOS ==================== -->
+    <section id="servicios" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-ink/15">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-ink/15 reveal">
+          <div>
+            <p class="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-cobalt font-medium mb-3">
+              Servicios · Propuesta Comercial
+            </p>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-ink">
+              Tres formas de trabajar juntos
+            </h2>
+          </div>
+          <p class="text-muted max-w-md text-base leading-relaxed">
+            Planes claros y escalables pensados para empresas, marcas y emprendimientos que buscan ordenar su presencia digital y crecer con identidad propia.
+          </p>
+        </div>
+
+        <!-- Grid de 3 tarjetas editoriales -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+          <!-- Servicio 01 -->
+          <article class="bg-white border border-ink/20 rounded-xl p-7 sm:p-8 flex flex-col justify-between hover:border-ink transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <span class="font-mono text-xs font-semibold tracking-widest uppercase text-cobalt">01 / Pago Único</span>
+                <span class="font-mono text-[11px] uppercase px-2.5 py-1 rounded-md border border-ink/15 text-muted">Ideal para partir</span>
+              </div>
+
+              <h3 class="text-2xl font-extrabold tracking-tight text-ink">
+                Pack Identidad e Historia
+              </h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Ordenamos tus canales digitales y lanzamos tu relato de fundador para diferenciarte desde el primer día.
+              </p>
+
+              <ul class="mt-6 pt-6 border-t border-ink/10 space-y-3 text-sm text-ink">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>Optimización de Google Business Profile, Instagram y Facebook.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>1 jornada de grabación en terreno.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>1 video historia insignia (1 a 2 min) + 3 cápsulas/Reels.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>Línea gráfica sobria base (perfil y portadas).</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-ink/10">
+              <a
+                href="https://wa.me/56963567480?text=Hola%20Camilo%21%20Me%20interesa%20consultar%20por%20el%20plan%2001%3A%20Pack%20Identidad%20e%20Historia."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 border border-ink text-ink hover:bg-ink hover:text-white font-semibold py-3.5 px-5 rounded-lg text-sm transition-colors"
+              >
+                <span>Consultar este plan</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Servicio 02 (Recomendado) -->
+          <article class="bg-white border-2 border-cobalt rounded-xl p-7 sm:p-8 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <span class="font-mono text-xs font-semibold tracking-widest uppercase text-cobalt">02 / Mensual</span>
+                <span class="font-mono text-[11px] font-semibold uppercase px-2.5 py-1 rounded-md bg-cobalt text-white">Recomendado</span>
+              </div>
+
+              <h3 class="text-2xl font-extrabold tracking-tight text-ink">
+                Presencia y Acompañamiento
+              </h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Continuidad estratégica para mantener tu marca activa, cercana y visible mes a mes.
+              </p>
+
+              <ul class="mt-6 pt-6 border-t border-ink/10 space-y-3 text-sm text-ink">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>Todo el orden inicial de perfiles y Google en el mes 1.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>1 jornada de grabación mensual.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>4 a 6 piezas mensuales (Reels de Founder Content, orientación y gráficas editoriales).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>Redacción de copy, calendario, publicación y seguimiento.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-ink/10">
+              <a
+                href="https://wa.me/56963567480?text=Hola%20Camilo%21%20Me%20interesa%20consultar%20por%20el%20plan%2002%3A%20Presencia%20y%20Acompa%C3%B1amiento."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-cobalt hover:bg-cobaltDark text-white font-semibold py-3.5 px-5 rounded-lg text-sm transition-colors"
+              >
+                <span>Consultar este plan</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Servicio 03 -->
+          <article class="bg-white border border-ink/20 rounded-xl p-7 sm:p-8 flex flex-col justify-between hover:border-ink transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <span class="font-mono text-xs font-semibold tracking-widest uppercase text-cobalt">03 / Mensual + Ads</span>
+                <span class="font-mono text-[11px] uppercase px-2.5 py-1 rounded-md border border-ink/15 text-muted">Alcance activo</span>
+              </div>
+
+              <h3 class="text-2xl font-extrabold tracking-tight text-ink">
+                Posicionamiento Digital &amp; Meta Ads
+              </h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Contenido con rostro sumado a pauta pagada para llegar exactamente a tu público objetivo donde estén tus clientes.
+              </p>
+
+              <ul class="mt-6 pt-6 border-t border-ink/10 space-y-3 text-sm text-ink">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>Todo lo incluido en Presencia y Acompañamiento.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>Configuración y gestión mensual de campañas en Meta Ads (Instagram y Facebook).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>Segmentación estratégica por ubicación, intereses y comportamiento en todo Chile.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold mt-0.5">—</span>
+                  <span>Optimización de mensajes a WhatsApp y reportes claros.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-ink/10">
+              <a
+                href="https://wa.me/56963567480?text=Hola%20Camilo%21%20Me%20interesa%20consultar%20por%20el%20plan%2003%3A%20Posicionamiento%20Digital%20%26%20Meta%20Ads."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 border border-ink text-ink hover:bg-ink hover:text-white font-semibold py-3.5 px-5 rounded-lg text-sm transition-colors"
+              >
+                <span>Consultar este plan</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. METODOLOGÍA ==================== -->
+    <section id="metodologia" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-ink/15">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-14 reveal">
+          <p class="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-cobalt font-medium mb-3">
+            Metodología · Cómo trabajamos
+          </p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-ink max-w-3xl">
+            Un proceso simple, sin tecnicismos ni guiones rígidos.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 reveal">
+          <!-- Fase 01 -->
+          <div class="border-t-2 border-ink pt-6">
+            <span class="font-mono text-sm font-semibold text-cobalt">FASE 01</span>
+            <h3 class="mt-3 text-2xl font-bold tracking-tight text-ink">Orden e Identidad Digital</h3>
+            <p class="mt-3 text-base text-muted leading-relaxed">
+              Auditamos cómo te encuentran hoy en Google Maps, Instagram y Facebook. Unificamos tu nombre, contacto directo a WhatsApp y línea visual para eliminar cualquier confusión de marca.
+            </p>
+          </div>
+
+          <!-- Fase 02 -->
+          <div class="border-t-2 border-cobalt pt-6">
+            <span class="font-mono text-sm font-semibold text-cobalt">FASE 02</span>
+            <h3 class="mt-3 text-2xl font-bold tracking-tight text-ink">Producción Audiovisual Real</h3>
+            <p class="mt-3 text-base text-muted leading-relaxed">
+              Grabamos en formato conversación natural, sin libretos memorizados ni poses incómodas. Registramos tu historia, tu equipo y el detalle real de tu servicio en terreno.
+            </p>
+          </div>
+
+          <!-- Fase 03 -->
+          <div class="border-t-2 border-ink pt-6">
+            <span class="font-mono text-sm font-semibold text-cobalt">FASE 03</span>
+            <h3 class="mt-3 text-2xl font-bold tracking-tight text-ink">Publicación y Alcance Estratégico</h3>
+            <p class="mt-3 text-base text-muted leading-relaxed">
+              Publicamos con constancia y criterio editorial, apoyando las piezas clave con campañas segmentadas para que las personas indicadas te conozcan y confíen en ti antes de necesitarte.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PROYECTOS Y TRABAJO REAL ==================== -->
+    <section id="proyectos" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-ink/15">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-ink/15 reveal">
+          <div>
+            <p class="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-cobalt font-medium mb-3">
+              Portafolio · Trabajo en Terreno
+            </p>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-ink">
+              Proyectos y experiencia real
+            </h2>
+          </div>
+          <p class="text-muted max-w-md text-base leading-relaxed">
+            Años detrás de cámaras construyendo relatos, contenido audiovisual y comunidad para marcas y proyectos con propósito.
+          </p>
+        </div>
+
+        <div class="divide-y divide-ink/15 reveal">
+          <!-- Caso 1 -->
+          <article class="py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start group">
+            <div class="lg:col-span-2 font-mono text-xs uppercase tracking-widest text-muted pt-1">
+              Caso 01 · Audiovisual
+            </div>
+            <div class="lg:col-span-6">
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink group-hover:text-cobalt transition-colors">
+                Surf Therapy Coquimbo — Programa Semillas Azules
+              </h3>
+              <p class="mt-3 text-base text-muted leading-relaxed">
+                Dirección creativa, registro audiovisual, diseño de carrusel editorial y redacción de copy para documentar el impacto educativo y social del programa en terreno.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-2 pt-1">
+              <span class="font-mono text-xs px-3 py-1.5 rounded-md bg-cobalt/10 text-cobalt font-semibold">+7,6K vistas orgánicas</span>
+              <span class="font-mono text-xs px-3 py-1.5 rounded-md border border-ink/15 text-ink">Dirección Creativa</span>
+              <span class="font-mono text-xs px-3 py-1.5 rounded-md border border-ink/15 text-ink">Video &amp; Copy</span>
+            </div>
+          </article>
+
+          <!-- Caso 2 -->
+          <article class="py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start group">
+            <div class="lg:col-span-2 font-mono text-xs uppercase tracking-widest text-muted pt-1">
+              Caso 02 · Cobertura
+            </div>
+            <div class="lg:col-span-6">
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink group-hover:text-cobalt transition-colors">
+                Rompientes Vivas — Congreso de Surf Regenerativo
+              </h3>
+              <p class="mt-3 text-base text-muted leading-relaxed">
+                Cobertura audiovisual y comunicación estratégica, conectando identidad, comunidad y propósito regenerativo en piezas diseñadas para redes sociales.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-2 pt-1">
+              <span class="font-mono text-xs px-3 py-1.5 rounded-md border border-ink/15 text-ink">Cobertura Audiovisual</span>
+              <span class="font-mono text-xs px-3 py-1.5 rounded-md border border-ink/15 text-ink">Comunicación Estratégica</span>
+            </div>
+          </article>
+
+          <!-- Caso 3 -->
+          <article class="py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start group">
+            <div class="lg:col-span-2 font-mono text-xs uppercase tracking-widest text-muted pt-1">
+              Caso 03 · Estrategia
+            </div>
+            <div class="lg:col-span-6">
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink group-hover:text-cobalt transition-colors">
+                Estrategia Founder Content para Empresas de Servicios
+              </h3>
+              <p class="mt-3 text-base text-muted leading-relaxed">
+                Diseño de arquitecturas de posicionamiento en Google, diferenciación de marca y relatos de fundador para empresas tradicionales que buscan modernizar su presencia digital.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-2 pt-1">
+              <span class="font-mono text-xs px-3 py-1.5 rounded-md border border-ink/15 text-ink">Founder Content</span>
+              <span class="font-mono text-xs px-3 py-1.5 rounded-md border border-ink/15 text-ink">Google &amp; Posicionamiento</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACTO / COTIZADOR RÁPIDO POR WHATSAPP ==================== -->
+    <section id="contacto" class="py-20 sm:py-28 px-5 sm:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Columna izquierda: información directa -->
+        <div class="lg:col-span-5 reveal">
+          <p class="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-cobalt font-medium mb-3">
+            Contacto · Conversemos
+          </p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-ink">
+            Cuéntanos sobre tu <span class="font-serif italic font-normal text-cobalt">negocio.</span>
+          </h2>
+          <p class="mt-5 text-base text-muted leading-relaxed">
+            Completa este breve resumen y se abrirá WhatsApp con tu mensaje estructurado para que coordinemos una reunión sin compromiso.
+          </p>
+
+          <div class="mt-10 pt-8 border-t border-ink/15 space-y-5">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-wider text-muted">WhatsApp Directo</p>
+                <a
+                  href="https://wa.me/56963567480"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-lg font-bold text-ink hover:text-cobalt transition-colors"
+                >
+                  +56 9 6356 7480
+                </a>
+              </div>
+              <button
+                id="copyPhoneBtn"
+                type="button"
+                class="font-mono text-xs uppercase px-3 py-2 rounded-lg border border-ink/20 hover:border-cobalt hover:text-cobalt transition-colors"
+              >
+                Copiar
+              </button>
+            </div>
+
+            <div>
+              <p class="font-mono text-xs uppercase tracking-wider text-muted">Instagram</p>
+              <a
+                href="https://www.instagram.com/lamarketing.cl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-lg font-bold text-cobalt hover:text-cobaltDark transition-colors py-1"
+              >
+                <span>@lamarketing.cl</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+                </svg>
+              </a>
+            </div>
+
+            <div>
+              <p class="font-mono text-xs uppercase tracking-wider text-muted">Cobertura</p>
+              <p class="text-base font-medium text-ink">Chile · Proyectos presenciales y remotos</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Formulario Cotizador WhatsApp -->
+        <div class="lg:col-span-7 bg-white border border-ink/20 rounded-xl p-5 sm:p-10 reveal">
+          <form id="whatsappForm" class="space-y-6" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="clientName" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-2">
+                  Tu nombre *
+                </label>
+                <input
+                  id="clientName"
+                  name="clientName"
+                  type="text"
+                  required
+                  placeholder="Ej. Luis Rojas"
+                  class="w-full px-4 py-3.5 rounded-lg bg-paper/60 border border-ink/20 text-base sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cobalt transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="businessName" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-2">
+                  Nombre de tu negocio *
+                </label>
+                <input
+                  id="businessName"
+                  name="businessName"
+                  type="text"
+                  required
+                  placeholder="Ej. Café del Puerto"
+                  class="w-full px-4 py-3.5 rounded-lg bg-paper/60 border border-ink/20 text-base sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cobalt transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- Selección de servicio -->
+            <div>
+              <span class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-3">
+                ¿Qué necesitas principalmente? *
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Servicio de interés">
+                <label class="cursor-pointer">
+                  <input type="radio" name="serviceType" value="Founder Content / Video historia" class="peer sr-only" checked />
+                  <div class="px-4 py-3.5 rounded-lg border border-ink/20 text-sm font-medium text-ink peer-checked:border-cobalt peer-checked:bg-cobalt peer-checked:text-white transition-colors">
+                    Founder Content / Video historia
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="serviceType" value="Gestión mensual de redes" class="peer sr-only" />
+                  <div class="px-4 py-3.5 rounded-lg border border-ink/20 text-sm font-medium text-ink peer-checked:border-cobalt peer-checked:bg-cobalt peer-checked:text-white transition-colors">
+                    Gestión mensual de redes
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="serviceType" value="Campañas en Meta Ads" class="peer sr-only" />
+                  <div class="px-4 py-3.5 rounded-lg border border-ink/20 text-sm font-medium text-ink peer-checked:border-cobalt peer-checked:bg-cobalt peer-checked:text-white transition-colors">
+                    Campañas en Meta Ads
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="serviceType" value="Diagnóstico digital" class="peer sr-only" />
+                  <div class="px-4 py-3.5 rounded-lg border border-ink/20 text-sm font-medium text-ink peer-checked:border-cobalt peer-checked:bg-cobalt peer-checked:text-white transition-colors">
+                    Diagnóstico digital
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Mensaje breve -->
+            <div>
+              <label for="projectNote" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-2">
+                Cuéntanos brevemente tu objetivo (opcional)
+              </label>
+              <textarea
+                id="projectNote"
+                name="projectNote"
+                rows="3"
+                placeholder="Ej. Queremos mejorar nuestra presencia en Google y mostrar quién está detrás del servicio..."
+                class="w-full px-4 py-3.5 rounded-lg bg-paper/60 border border-ink/20 text-base sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cobalt transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Caja de feedback inline (sin alert()) -->
+            <div id="formFeedback" class="hidden text-sm font-medium px-4 py-3 rounded-lg" role="status"></div>
+
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2.5 bg-cobalt hover:bg-cobaltDark text-white font-semibold py-4 px-6 rounded-lg transition-colors text-base"
+            >
+              <span>Enviar por WhatsApp</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER EDITORIAL MINIMALISTA ==================== -->
+  <footer class="border-t border-ink/20 bg-paper py-10 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-mono text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-ink">
+          LAMARKETING.CL — CHILE
+        </p>
+        <p class="mt-1 text-sm text-muted">
+          Un océano de oportunidades · © <span id="currentYear">2026</span>
+        </p>
+      </div>
+
+      <!-- Instagram y Logo SVG a la derecha -->
+      <div class="flex flex-wrap items-center gap-5">
+        <a
+          href="https://www.instagram.com/lamarketing.cl/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs font-semibold uppercase tracking-wider text-ink hover:text-cobalt transition-colors py-1"
+        >
+          Instagram @lamarketing.cl
+        </a>
+        <a href="#inicio" class="flex items-center gap-2.5" aria-label="Volver arriba">
+          <svg class="w-9 h-6" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 21C11 21 15 11 21 11C25 11 27 17 32 17C37 17 40 9 46 9C51 9 54 16 60 16" stroke="#56A8E1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 27C20 27 24 20 30 20C35 20 38 25 44 25C49 25 52 21 56 21" stroke="#1F56B5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="font-extrabold tracking-tight text-base text-ink">LAMARKETING<span class="text-cobalt">.CL</span></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS DE INTERACCIÓN ==================== -->
+  <script>
+    (function () {
+      // 1. Año dinámico en footer
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Menú móvil accesible
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      function toggleMenu(forceClose = false) {
+        const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : isCurrentlyHidden;
+
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        iconOpen.classList.toggle('hidden', shouldOpen);
+        iconClose.classList.toggle('hidden', !shouldOpen);
+        menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', () => toggleMenu(false));
+      }
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMenu(true));
+      });
+
+      // 3. Animación sutil al hacer scroll con IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      // 4. Copiar teléfono usando document.execCommand('copy') compatible con iframes
+      const copyBtn = document.getElementById('copyPhoneBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = '+56963567480';
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copiado ✓';
+            copyBtn.classList.add('border-cobalt', 'text-cobalt');
+            setTimeout(() => {
+              copyBtn.textContent = originalText;
+              copyBtn.classList.remove('border-cobalt', 'text-cobalt');
+            }, 2000);
+          } catch (err) {
+            copyBtn.textContent = '+56 9 6356 7480';
+          }
+        });
+      }
+
+      // 5. Formulario cotizador rápido hacia WhatsApp
+      const form = document.getElementById('whatsappForm');
+      const feedback = document.getElementById('formFeedback');
+
+      function showFeedback(message, isError) {
+        feedback.textContent = message;
+        feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border', 'border-red-200', 'bg-cobalt/10', 'text-cobalt');
+        if (isError) {
+          feedback.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+        } else {
+          feedback.classList.add('bg-cobalt/10', 'text-cobalt');
+        }
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          try {
+            const name = document.getElementById('clientName').value.trim();
+            const business = document.getElementById('businessName').value.trim();
+            const selectedService = form.querySelector('input[name="serviceType"]:checked');
+            const service = selectedService ? selectedService.value : 'Diagnóstico digital';
+            const note = document.getElementById('projectNote').value.trim();
+
+            if (!name || !business) {
+              showFeedback('Por favor completa tu nombre y el nombre de tu negocio para continuar.', true);
+              return;
+            }
+
+            let text = `Hola Camilo! Soy ${name} de ${business}.\n`;
+            text += `Vengo desde lamarketing.cl y me interesa conversar sobre: ${service}.`;
+            if (note) {
+              text += `\n\nDetalle: ${note}`;
+            }
+
+            const whatsappUrl = `https://wa.me/56963567480?text=${encodeURIComponent(text)}`;
+            showFeedback('Abriendo WhatsApp con tu mensaje listo...', false);
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+          } catch (error) {
+            showFeedback('No se pudo abrir WhatsApp automáticamente. Escríbenos directo al +56 9 6356 7480.', true);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
